@@ -58,7 +58,7 @@ public class Cliente {
         return documento;
     }
 
-    public void setDoucmento(String doucmento) {
-        this.documento = doucmento;
+    public void setDocumento(String documento) {
+        this.documento = documento;
     }
 }

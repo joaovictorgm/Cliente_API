@@ -11,7 +11,7 @@ import java.util.List;
 
 @Service
 public class ClienteService {
-    private ClientesRepository clientesRepositorio;
+    private  ClientesRepository clientesRepositorio;
 
     public ClienteService(ClientesRepository clientesRepositorio) {
         this.clientesRepositorio = clientesRepositorio;
@@ -19,16 +19,16 @@ public class ClienteService {
 
     public List<Cliente> listar(ClienteFiltroDTO filtro) {
         if(filtro.getNome() != null){
-            return ClientesRepository.findByName(filtro.getNome());
+            return clientesRepositorio.findByNomeContaining(filtro.getNome());
         }
         if (filtro.getEmail() != null){
-            return ClientesRepository.findByEmail(filtro.getEmail());
+            return clientesRepositorio.findByEmail(filtro.getEmail());
         }
-        if (filtro.getIdade() == null){
-            return ClientesRepository.findByIdade(filtro.getIdade());
+        if (filtro.getIdade() > 0){
+            return clientesRepositorio.findByIdade(filtro.getIdade());
         }
         if(filtro.getDocumento() != null){
-            return ClientesRepository.findByDocumento(filtro.getDocumento());
+            return clientesRepositorio.findByDocumento(filtro.getDocumento());
         }
         return clientesRepositorio.findAll();
     }
@@ -62,10 +62,8 @@ public class ClienteService {
     }
 
     public Cliente listarById(Long id){
-        if(clientesRepositorio.existsById(id)){
-            return clientesRepositorio.findById(id).get();
-        }
-        throw new RuntimeException("Carro não existe!");
+        return clientesRepositorio.findById(id)
+                .orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
     }
 
 
@@ -75,6 +73,7 @@ public class ClienteService {
         saida.setNome(entrada.getNome());
         saida.setIdade(entrada.getIdade());
         saida.setEmail(entrada.getEmail());
+        saida.setDocumento(entrada.getDocumento());
 
         return saida;
     }
